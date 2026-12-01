@@ -10,6 +10,8 @@ document.getElementById("showButton").addEventListener("click", function () {
   // TODO 4: show ONE sentence built with a template literal, for example:
   //   "18°C (64.4°F) — ☀️ Clear sky. Nice. A light jacket is enough."
   //   summary.innerText = `${temp}°C (${celsiusToFahrenheit(temp)}°F) — ...`;
+
+  summary.textContent = ``
 });
 
 // TODO 5: show the Skopje weather URL in #url (Skopje: latitude 41.99, longitude 21.43)

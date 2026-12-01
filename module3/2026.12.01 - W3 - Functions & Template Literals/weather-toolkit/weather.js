@@ -3,26 +3,37 @@
 
 // Done for you:
 function celsiusToFahrenheit(celsius) {
-  return celsius * 9 / 5 + 32;
+  return (celsius * 9) / 5 + 32;
 }
 
 // TODO 1: getAdvice(temp) — move your Workshop 2 if / else here, but RETURN the text instead of showing it.
 //   below 0 → "Freezing! Hat, gloves and a warm coat."   0–14 → "Cold. Wear a warm jacket."
 //   15–24 → "Nice. A light jacket is enough."            25+ → "Hot! T-shirt, water and sun cream."
 function getAdvice(temp) {
-  // ...
+  if (temp < 0) return "Freezing! Hat, gloves and a warm coat.";
+  if (temp <= 14) return "Cold. Wear a warm jacket.";
+  if (temp <= 24) return "Nice. A light jacket is enough.";
+
+  return "Hot! T-shirt, water and sun cream.";
 }
 
 // TODO 2: describeWeather(code) — return a short description with an emoji:
 //   0 → "☀️ Clear sky"   1–3 → "⛅ Partly cloudy"   45–48 → "🌫️ Fog"   51–67 → "🌧️ Rain"
 //   71–77 → "❄️ Snow"    80–82 → "🌦️ Rain showers"   85–86 → "🌨️ Snow showers"   95+ → "⛈️ Thunderstorm"
 function describeWeather(code) {
-  // ...
+  if (code === 0) return "☀️ Clear sky";
+  if (code <= 3) return "⛅ Partly cloudy";
+  if (code <= 48) return "🌫️ Fog";
+  if (code <= 67) return "🌧️ Rain";
+  if (code <= 77) return "❄️ Snow";
+  if (code <= 82) return "🌦️ Rain showers";
+  if (code <= 86) return "🌨️ Snow showers";
+  return "⛈️ Thunderstorm";
 }
 
 // TODO 3: buildWeatherUrl(lat, lon) — return the weather API address for a place, using a template literal:
 //   `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`
 // We will fetch this URL in Workshop 5.
 function buildWeatherUrl(lat, lon) {
-  // ...
+  return `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`;
 }
