@@ -25,3 +25,19 @@ node scripts/new-class.mjs 3 --s
 The solutions are only for you. `.gitignore` keeps them out of commits, so they are never pushed.
 
 The script doesn't use git, so you commit and push yourself. Workshop titles and the starter kit location are in `scripts/course.json`.
+
+## For the mentor: open today's presentation
+
+```bash
+node scripts/presentation.mjs
+```
+
+Opens the presentation PDF for today's workshop in Google Chrome. It finds the workshop from today's folder in `module3/`, so run `new-class.mjs` first.
+
+To open a specific workshop's presentation, add its number:
+
+```bash
+node scripts/presentation.mjs 3
+```
+
+The PDFs are read from `Presentations/pdf` next to the repos. They aren't copied into the repo.
